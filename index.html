@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bean &amp; Bloom Café | Order Online</title>
+
+  <!-- Separate Basic CSS Modules -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/receipt.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/toast.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#top" class="logo">Bean &amp; <span>Bloom</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#menu">Menu</a>
+        <a href="#cart" class="cart-link">
+          Cart <span id="cartCount" class="cart-badge">0</span>
+        </a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero" id="top">
+    <div class="container hero-content">
+      <h1>Freshly Brewed Coffee &amp; Warm Bakes</h1>
+      <p>Order your favorite handcrafted coffees, teas, sandwiches, and pastries right from one page.</p>
+      <a href="#menu" class="btn btn-primary">Explore Menu</a>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Workspace: Menu (Left) + Cart & Bill (Right) -->
+  <main class="section bg-light">
+    <div class="container main-layout">
+
+      <!-- Left Column: Menu Section -->
+      <section class="menu-column" id="menu">
+        <div class="section-header-center">
+          <h2 class="section-title">Our Café Menu</h2>
+          <p class="section-subtitle">Filter by category or search for your favorite brew and bite.</p>
+        </div>
+
+        <div class="menu-controls">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search coffee, tea, pastries..." />
+          <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-category="all" type="button">All</button>
+            <button class="filter-btn" data-category="coffee" type="button">Coffee</button>
+            <button class="filter-btn" data-category="tea" type="button">Tea &amp; Matcha</button>
+            <button class="filter-btn" data-category="bakery" type="button">Bakery</button>
+            <button class="filter-btn" data-category="snacks" type="button">Sandwiches &amp; Snacks</button>
+          </div>
+        </div>
+
+        <div class="food-grid" id="menuGrid"></div>
+        <p id="noResults" class="no-results" style="display: none;">
+          No items found matching your search.
+        </p>
+      </section>
+
+      <!-- Right Column: Sticky Cart, Checkout & Receipt/Bill Sidebar -->
+      <aside class="sidebar-column" id="cart">
+        <h2 class="section-title sidebar-title">Your Order &amp; Bill</h2>
+
+        <div id="emptyCart" class="empty-cart">
+          <p>Your cart is currently empty. Add something delicious from the menu!</p>
+          <a href="#menu" class="btn btn-primary">Browse Menu</a>
+        </div>
+
+        <div id="cartLayout" class="cart-layout" style="display: none;">
+          <div class="cart-items-panel" id="cartItems"></div>
+
+          <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Service / Delivery Fee</span>
+              <span id="deliveryFee">₹30</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total</span>
+              <span id="totalAmount">₹0</span>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form">
+              <h4>Customer Details</h4>
+              <div class="form-group">
+                <label for="customerName">Full Name</label>
+                <input type="text" id="customerName" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">Phone Number (10 digits)</label>
+                <input
+                  type="tel"
+                  id="customerPhone"
+                  placeholder="10-digit mobile number"
+                  maxlength="10"
+                  minlength="10"
+                  pattern="[0-9]{10}"
+                  inputmode="numeric"
+                  title="Please enter exactly 10 digits"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="orderType">Order Type</label>
+                <select id="orderType">
+                  <option value="Pickup / Dine-in">Pickup / Dine-in</option>
+                  <option value="Home Delivery">Home Delivery</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="deliveryAddress">Table No. or Delivery Address</label>
+                <textarea id="deliveryAddress" rows="2" placeholder="Table 4 or full street address" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod">
+                  <option value="Cash on Delivery / Counter">Cash on Delivery / Counter</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Credit / Debit Card">Credit / Debit Card</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary full-width-btn">Check Receipt</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Receipt / Bill View -->
+        <div id="receiptView" class="receipt-card" style="display: none;">
+          <div class="receipt-header">
+            <h3 class="logo">Bean &amp; <span>Bloom</span></h3>
+            <p class="receipt-subtitle">Café Order Receipt / Bill</p>
+            <p id="receiptOrderId" class="receipt-meta"></p>
+            <p id="receiptDate" class="receipt-meta"></p>
+          </div>
+
+          <div class="receipt-customer">
+            <p><strong>Customer:</strong> <span id="receiptName"></span></p>
+            <p><strong>Phone:</strong> <span id="receiptPhone"></span></p>
+            <p><strong>Order Type:</strong> <span id="receiptOrderType"></span></p>
+            <p><strong>Table / Address:</strong> <span id="receiptAddress"></span></p>
+            <p><strong>Payment:</strong> <span id="receiptPayment"></span></p>
+          </div>
+
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th class="text-center">Qty</th>
+                <th class="text-right">Price</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="receiptItemsBody"></tbody>
+          </table>
+
+          <div class="receipt-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="receiptSubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Service / Delivery Fee</span>
+              <span id="receiptDeliveryFee">₹30</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total Bill</span>
+              <span id="receiptTotal">₹0</span>
+            </div>
+          </div>
+
+          <div class="receipt-actions">
+            <button type="button" id="printReceiptBtn" class="btn btn-secondary">Print Bill</button>
+            <button type="button" id="backToCartBtn" class="btn btn-outline-primary">Back to Cart</button>
+            <button type="button" id="confirmOrderBtn" class="btn btn-primary">Confirm Order</button>
+          </div>
+        </div>
+
+        <!-- Order Success State -->
+        <div id="orderSuccess" class="order-success" style="display: none;">
+          <div class="success-icon">&#10003;</div>
+          <h3>Order Confirmed!</h3>
+          <p>Thank you for ordering from Bean &amp; Bloom Café. Your fresh brew and bites are being prepared now.</p>
+          <a href="#menu" id="newOrderBtn" class="btn btn-primary">Order More Items</a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Bean &amp; Bloom Café. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Product Customization Modal -->
+  <div id="customizeModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+      <div class="modal-header">
+        <div>
+          <span id="modalItemCat" class="food-cat"></span>
+          <h3 id="modalItemName">Customize Item</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p id="modalItemDesc" class="modal-desc"></p>
+      <div id="modalOptionsContainer" class="modal-options"></div>
+      <div class="modal-footer">
+        <div class="modal-price-box">
+          <span>Item Total</span>
+          <strong id="modalTotalPrice">₹0</strong>
+        </div>
+        <button type="button" id="confirmCustomizeBtn" class="btn btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Separate Basic JS Modules (loaded in dependency order) -->
+  <script src="js/config.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/badge.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/menu-render.js"></script>
+  <script src="js/hover-video.js"></script>
+  <script src="js/customize.js"></script>
+  <script src="js/cart-actions.js"></script>
+  <script src="js/cart-render.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/receipt.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

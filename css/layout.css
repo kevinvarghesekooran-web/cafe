@@ -1,0 +1,42 @@
+/* Page containers, sections, and two-column sidebar layout */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 48px 0;
+}
+
+.bg-light {
+  background: var(--light-bg);
+}
+
+.section-header-center {
+  text-align: center;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 28px;
+  align-items: start;
+}
+
+.menu-column {
+  min-width: 0;
+}
+
+.sidebar-column {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sidebar-title {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}

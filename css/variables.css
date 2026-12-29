@@ -1,0 +1,15 @@
+/* Color palette, spacing, and border radius variables */
+:root {
+  --primary: #6f4e37;
+  --primary-dark: #4e342e;
+  --accent: #c87d4b;
+  --dark: #2c1e16;
+  --text: #5c4b41;
+  --light-bg: #faf6f2;
+  --white: #ffffff;
+  --border: #e6dcd2;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --radius: 12px;
+  --max-width: 1320px;
+}
