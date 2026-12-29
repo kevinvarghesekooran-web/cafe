@@ -8,7 +8,7 @@ const cafeMenuItems = [
     description: 'Rich espresso topped with velvety steamed milk and thick foam.',
     price: 160,
     image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80',
-    video: 'https://assets.mixkit.co/videos/preview/mixkit-pouring-milk-into-a-cup-of-coffee-42921-large.mp4',
+    video: 'videos/cappuccino.mp4',
     customizations: [
       {
         label: 'Cup Size',
