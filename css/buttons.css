@@ -25,7 +25,7 @@
 }
 
 .btn-secondary:hover {
-  background: #1a120d;
+  background: var(--dark);
 }
 
 .btn-outline-primary {
@@ -119,8 +119,8 @@
 }
 
 .customize-btn {
-  background: var(--light-bg);
-  color: var(--primary-dark);
+  background: transparent;
+  color: var(--dark);
   border: 1px solid var(--border);
   padding: 8px 12px;
   border-radius: 6px;

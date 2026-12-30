@@ -17,3 +17,7 @@
 .text-right {
   text-align: right !important;
 }
+
+h1, h2, h3 {
+  font-family: 'Crimson Pro', Georgia, serif;
+}

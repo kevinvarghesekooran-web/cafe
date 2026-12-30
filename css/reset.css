@@ -10,10 +10,10 @@ html {
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Lato, 'Segoe UI', 'Noto Sans', Tahoma, Geneva, Verdana, sans-serif;
   color: var(--dark);
   line-height: 1.6;
-  background-color: var(--white);
+  background-color: var(--light-bg);
 }
 
 a {
@@ -24,4 +24,9 @@ a {
 img {
   display: block;
   max-width: 100%;
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+  color: var(--dark);
 }
