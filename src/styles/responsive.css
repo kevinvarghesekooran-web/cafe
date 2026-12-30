@@ -1,0 +1,55 @@
+/* Mobile and tablet media queries */
+@media (max-width: 980px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-column {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+/* Tablet: cart items beside summary, full navbar */
+@media (min-width: 600px) and (max-width: 980px) {
+  .cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .cart-item img { display: none; }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+  .menu-toggle { display: none; }
+  .nav-links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; }
+  .hero h1 { font-size: 2.5rem; }
+}

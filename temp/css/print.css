@@ -1,0 +1,20 @@
+/* Print styles for printing the receipt cleanly */
+@media print {
+  :root, :root[data-theme="light"] {
+    --dark: #000; --text: #333; --white: #fff; --light-bg: #fff; --border: #ccc; color-scheme: light;
+  }
+
+  .navbar, .hero, #menu, .footer, .receipt-actions, #cart .section-title {
+    display: none !important;
+  }
+
+  .bg-light {
+    background: #ffffff !important;
+  }
+
+  .receipt-card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
