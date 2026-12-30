@@ -57,13 +57,15 @@
 
       <!-- Left Column: Menu Section -->
       <section class="menu-column" id="menu">
-        <div class="section-header-center">
-          <h2 class="section-title">Our Café Menu</h2>
-          <p class="section-subtitle">Filter by category or search for your favorite brew and bite.</p>
+        <div class="menu-top">
+          <div>
+            <h2 class="section-title">Our Café Menu</h2>
+            <p class="section-subtitle">Filter by category or search for your favorite brew.</p>
+          </div>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search coffee, tea..." aria-label="Search menu" />
         </div>
 
         <div class="menu-controls">
-          <input type="text" id="searchInput" class="search-input" placeholder="Search coffee, tea, pastries..." />
           <div class="filter-buttons" id="filterButtons">
             <button class="filter-btn active" data-category="all" type="button">All</button>
             <button class="filter-btn" data-category="coffee" type="button">Coffee</button>
