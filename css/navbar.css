@@ -67,3 +67,13 @@
   cursor: pointer;
   color: var(--dark);
 }
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}

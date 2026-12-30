@@ -1,15 +1,12 @@
-/* Color palette, spacing, and border radius variables */
+/* Color palette (dark default, light option), border radius and width */
 :root {
-  --primary: #6f4e37;
-  --primary-dark: #4e342e;
-  --accent: #c87d4b;
-  --dark: #2c1e16;
-  --text: #5c4b41;
-  --light-bg: #faf6f2;
-  --white: #ffffff;
-  --border: #e6dcd2;
-  --danger: #dc2626;
-  --success: #16a34a;
-  --radius: 12px;
-  --max-width: 1320px;
+  --primary:#e9bda0; --primary-dark:#f3d2bc; --accent:#f4ad7c; --dark:#f8ddd0;
+  --text:#cdb8ac; --light-bg:#1b110a; --white:#2a1e17; --border:#4d3d34;
+  --danger:#f87171; --success:#16a34a; --chrome:#261a13; --tea:#a9d3b0;
+  --radius:12px; --max-width:1320px; color-scheme:dark;
+}
+:root[data-theme="light"] {
+  --primary:#6f4e37; --primary-dark:#4e342e; --accent:#a85f30; --dark:#2c1e16;
+  --text:#5c4b41; --light-bg:#faf6f2; --white:#fff; --border:#e6dcd2;
+  --danger:#dc2626; --chrome:#fff; --tea:#2f7a45; color-scheme:light;
 }

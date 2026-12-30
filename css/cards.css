@@ -81,3 +81,7 @@
   font-size: 1.12rem;
   color: var(--dark);
 }
+
+.food-card[data-category="tea"] .food-cat {
+  color: var(--tea);
+}
