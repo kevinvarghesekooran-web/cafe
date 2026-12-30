@@ -47,3 +47,9 @@
   }
   .cart-item img { display: none; }
 }
+
+@media (min-width: 600px) and (max-width: 768px) {
+  .menu-toggle { display: none; }
+  .nav-links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; }
+  .hero h1 { font-size: 2.5rem; }
+}
