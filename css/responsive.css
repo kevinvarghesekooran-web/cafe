@@ -37,3 +37,13 @@
     display: flex;
   }
 }
+
+/* Tablet: cart items beside summary, full navbar */
+@media (min-width: 600px) and (max-width: 980px) {
+  .cart-layout:not([style*="none"]) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .cart-item img { display: none; }
+}
